@@ -1,13 +1,10 @@
+#![allow(clippy::missing_docs_in_private_items)]
 use std::collections::HashMap;
 
-/// Input to part 1 and 2
 const FILENAME: &str = "src/one.txt";
-/// answer for part 1
 pub const PART1ANSWER: u64 = 114_404_778;
-/// answer for part 2
 pub const PART2ANSWER: u64 = 301_848_182;
 
-/// Solve day one/1
 pub fn run1() -> Result<u64, Box<dyn std::error::Error>> {
     let mut id_to_count = HashMap::<u64, u64>::new();
 
@@ -23,7 +20,6 @@ pub fn run1() -> Result<u64, Box<dyn std::error::Error>> {
     Ok(counts[0].0 * counts[1].0 * counts[2].0)
 }
 
-/// Solve day one/2
 pub fn run2() -> Result<u64, Box<dyn std::error::Error>> {
     let mut id_to_count = HashMap::<u64, u64>::new();
 

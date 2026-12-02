@@ -1,7 +1,8 @@
-/// first day
+#![allow(clippy::missing_docs_in_private_items)]
 mod one;
+mod two;
 
-fn main() {
+fn one() {
     let res = one::run1();
     match res {
         Ok(ans) => {
@@ -19,4 +20,28 @@ fn main() {
         }
         Err(e) => println!("{e}"),
     }
+}
+
+fn two() {
+    let res = two::run1();
+    match res {
+        Ok(ans) => {
+            // assert_eq!(ans, two::PART1ANSWER);
+            println!("{ans}");
+        }
+        Err(e) => println!("{e}"),
+    }
+
+    let res = two::run2();
+    match res {
+        Ok(ans) => {
+            // assert_eq!(ans, two::PART2ANSWER);
+            println!("{ans}");
+        }
+        Err(e) => println!("{e}"),
+    }
+}
+
+fn main() {
+    one();
 }
