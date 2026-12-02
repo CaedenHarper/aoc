@@ -1,35 +1,24 @@
 mod days;
 use days::{one, two};
 
-fn one() {
-    let res = one::run1();
-    match res {
-        Ok(ans) => println!("{ans}"),
-        Err(e) => println!("{e}"),
-    }
+use std::fmt::Display;
 
-    let res = one::run2();
-    match res {
+fn run<T: Display, E: Display>(f: impl FnOnce() -> Result<T, E>) {
+    match f() {
         Ok(ans) => println!("{ans}"),
         Err(e) => println!("{e}"),
     }
 }
 
-fn two() {
-    let res = two::run1();
-    match res {
-        Ok(ans) => println!("{ans}"),
-        Err(e) => println!("{e}"),
-    }
-
-    let res = two::run2();
-    match res {
-        Ok(ans) => println!("{ans}"),
-        Err(e) => println!("{e}"),
-    }
+// Macro which automatically runs each part of a day.
+macro_rules! run_day {
+    ($day:ident) => {{
+        run($day::run1);
+        run($day::run2);
+    }};
 }
 
 fn main() {
-    one();
-    two();
+    run_day!(one);
+    run_day!(two);
 }
