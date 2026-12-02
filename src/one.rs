@@ -2,8 +2,6 @@
 use std::collections::HashMap;
 
 const FILENAME: &str = "src/one.txt";
-pub const PART1ANSWER: u64 = 114_404_778;
-pub const PART2ANSWER: u64 = 301_848_182;
 
 pub fn run1() -> Result<u64, Box<dyn std::error::Error>> {
     let mut id_to_count = HashMap::<u64, u64>::new();
