@@ -1,8 +1,6 @@
-#![allow(clippy::missing_docs_in_private_items)]
-
 use std::collections::HashMap;
 
-const FILENAME: &str = "src/two.txt";
+const FILENAME: &str = "inputs/two.txt";
 const NUM_WAYPOINTS: usize = 6;
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

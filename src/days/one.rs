@@ -1,7 +1,6 @@
-#![allow(clippy::missing_docs_in_private_items)]
 use std::collections::HashMap;
 
-const FILENAME: &str = "src/one.txt";
+const FILENAME: &str = "inputs/one.txt";
 
 pub fn run1() -> Result<u64, Box<dyn std::error::Error>> {
     let mut id_to_count = HashMap::<u64, u64>::new();

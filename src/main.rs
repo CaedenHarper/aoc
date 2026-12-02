@@ -1,6 +1,5 @@
-#![allow(clippy::missing_docs_in_private_items)]
-mod one;
-mod two;
+mod days;
+use days::{one, two};
 
 fn one() {
     let res = one::run1();
