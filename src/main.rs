@@ -1,3 +1,16 @@
+/// first day
+mod one;
+
 fn main() {
-    println!("Hello, world!");
+    let res = one::run1();
+    match res {
+        Ok(ans) => println!("{ans}"),
+        Err(e) => println!("{e}"),
+    }
+
+    let res = one::run2();
+    match res {
+        Ok(ans) => println!("{ans}"),
+        Err(e) => println!("{e}"),
+    }
 }
