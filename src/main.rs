@@ -1,5 +1,5 @@
 mod days;
-use days::{one, two};
+use days::{one, three, two};
 
 use std::fmt::Display;
 
@@ -21,4 +21,5 @@ macro_rules! run_day {
 fn main() {
     run_day!(one);
     run_day!(two);
+    run_day!(three);
 }
