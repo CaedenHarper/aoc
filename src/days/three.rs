@@ -4,7 +4,6 @@
 )]
 const FILENAME: &str = "inputs/three.txt";
 
-// TODO: refactor
 pub fn run1() -> Result<u64, Box<dyn std::error::Error>> {
     let raw_input = std::fs::read_to_string(FILENAME)?;
     let input = raw_input.trim();
@@ -102,8 +101,8 @@ pub fn run2() -> Result<u64, Box<dyn std::error::Error>> {
                     // bottom right out of bounds
                     if !(bottom_right_row >= 0
                         && bottom_right_row < num_rows
-                        && bottom_left_col >= 0
-                        && bottom_left_col < num_cols)
+                        && bottom_right_col >= 0
+                        && bottom_right_col < num_cols)
                     {
                         continue;
                     }
