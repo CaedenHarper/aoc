@@ -13,8 +13,11 @@ fn run<T: Display, E: Display>(f: impl FnOnce() -> Result<T, E>) {
 // Macro which automatically runs each part of a day.
 macro_rules! run_day {
     ($day:ident) => {{
+        print!("Running day {}:\n1) ", stringify!($day));
         run($day::run1);
+        print!("2) ");
         run($day::run2);
+        println!();
     }};
 }
 
