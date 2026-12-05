@@ -165,35 +165,14 @@ fn can_make_val(val: u64, possible_commands: &[Command]) -> bool {
     false
 }
 
-fn can_make_val_unlimited(
-    val: u64,
-    possible_commands: &[Command],
-    memo: &mut HashSet<u64>,
-) -> bool {
-    if memo.contains(&val) {
-        return true;
-    }
-
-    for max_buttons in 1..=6 {
-        for perm in product(possible_commands, max_buttons) {
-            let mut state = 0;
-            for command in perm {
-                let (new, overflow) = apply_command_safe(state, command);
-                memo.insert(new);
-                if new == val {
-                    return true;
-                }
-
-                if overflow {
-                    break;
-                }
-
-                state = new;
-            }
+fn generate_from_completed(possible_commands: &[Command], completed_nums: &mut HashSet<u64>) {
+    // Since we know we can make any num in here, we can just start from that num
+    for start in completed_nums.clone() {
+        for command in possible_commands {
+            let (new, _) = apply_command_safe(start, *command);
+            completed_nums.insert(new);
         }
     }
-    // Couldn't find one
-    false
 }
 
 pub fn run1() -> Result<u64, Box<dyn std::error::Error>> {
@@ -215,21 +194,16 @@ pub fn run1() -> Result<u64, Box<dyn std::error::Error>> {
 }
 
 pub fn run2() -> Result<u64, Box<dyn std::error::Error>> {
-    /// Can not display 10,000 or more
-    const MAX: u64 = 9999;
-
     let input = std::fs::read_to_string(FILENAME)?;
     let input = input.trim();
 
     let possible_commands = parse_input(input);
-    let mut sum: u64 = 0;
-    let mut memo = HashSet::new();
-    memo.insert(0);
-    for val in 1..=MAX {
-        if can_make_val_unlimited(val, &possible_commands, &mut memo) {
-            sum += val;
-        }
+    let mut completed_nums = HashSet::new();
+    completed_nums.insert(0);
+    // Arbitrarily chosen
+    for _ in 0..=100 {
+        generate_from_completed(&possible_commands, &mut completed_nums);
     }
 
-    Ok(sum)
+    Ok(completed_nums.into_iter().sum())
 }
