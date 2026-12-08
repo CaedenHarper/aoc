@@ -1,5 +1,5 @@
 mod days;
-use days::{five, four, one, three, two};
+use days::{five, four, one, six, three, two};
 
 use std::fmt::Display;
 
@@ -27,4 +27,5 @@ fn main() {
     run_day!(three);
     run_day!(four);
     run_day!(five);
+    run_day!(six);
 }
