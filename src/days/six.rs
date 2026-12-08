@@ -169,7 +169,7 @@ pub fn run2() -> Result<u64, Box<dyn std::error::Error>> {
                     (y - y_three).abs() + (x - x_three).abs() == distance_from_three[node];
                 if eq_one && eq_two && eq_three {
                     positions[node].insert((y, x));
-                    println!("Found {y},{x} for node {}", node + 1);
+                    // println!("Found {y},{x} for node {}", node + 1);
                     // break 'done;
                 }
             }
@@ -185,11 +185,11 @@ pub fn run2() -> Result<u64, Box<dyn std::error::Error>> {
             possible.insert((x, y - 1));
             possible.insert((x, y + 1));
         }
-        println!("what?\n{:?}\n{:?}", positions[2025], possible);
+        // println!("what?\n{:?}\n{:?}", positions[2025], possible);
         positions[2025].retain(|pos| possible.contains(pos));
     }
-    println!();
+    // println!();
 
-    println!("{:?} of len {}", positions[2025], positions[2025].len());
+    // println!("{:?} of len {}", positions[2025], positions[2025].len());
     Ok(0)
 }
